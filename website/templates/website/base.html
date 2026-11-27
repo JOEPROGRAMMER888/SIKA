@@ -1,48 +1,63 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2758%27 fill=%27%231b7f4b%27/%3E%3Cpath d=%27M60 92 L34 58 M60 92 L86 58%27 stroke=%27white%27 stroke-width=%2710%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3Ccircle cx=%2760%27 cy=%2738%27 r=%2712%27 fill=%27%23f28c28%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2758%27 fill=%27%23D7FF3A%27/%3E%3Cpath d=%27M60 92 L34 58 M60 92 L86 58%27 stroke=%27%23111%27 stroke-width=%2710%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3Ccircle cx=%2760%27 cy=%2738%27 r=%2712%27 fill=%27%23FF4D5E%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}SIKA - Youth Empowerment{% endblock %}</title>
 <style>
-:root { --green:#1b7f4b; --dark:#0f4d2d; --orange:#f28c28; --bg:#f7f9f7; --text:#1d2b24; }
+:root { --ink:#111; --volt:#D7FF3A; --coral:#FF4D5E; --paper:#F4F1EA;
+  --green:#111; --dark:#111; --orange:#FF4D5E; --bg:#F4F1EA; --text:#111; }
 * { box-sizing:border-box; }
-body { margin:0; font-family:system-ui,Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-a { color:var(--green); }
-header { background:var(--dark); color:#fff; }
-nav { max-width:960px; margin:auto; padding:12px 16px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
-nav .brand { font-size:1.4rem; font-weight:800; color:#fff; text-decoration:none; margin-right:auto; letter-spacing:1px; }
-nav a, nav button { color:#fff; text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; }
-nav a.cta { background:var(--orange); padding:6px 14px; border-radius:20px; font-weight:600; }
-main { max-width:960px; margin:auto; padding:20px 16px 60px; }
-.hero { background:linear-gradient(135deg,var(--green),var(--dark)); color:#fff; border-radius:16px; padding:40px 24px; margin-bottom:24px; }
-.hero h1 { margin:0 0 8px; font-size:2rem; }
-.btn { display:inline-block; background:var(--orange); color:#fff; padding:10px 20px; border-radius:24px; border:0; font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
-.btn.alt { background:#fff; color:var(--dark); }
-.grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
-.card { background:#fff; border-radius:12px; padding:18px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+body { margin:0; font-family:system-ui,"Segoe UI",Arial,sans-serif; background:var(--paper); color:var(--ink); line-height:1.5; }
+a { color:var(--ink); font-weight:700; }
+h1,h2,h3,h4 { font-weight:900; letter-spacing:-.02em; line-height:1.05; }
+h1 { font-size:clamp(2rem,7vw,3.4rem); text-transform:uppercase; margin:.2em 0 .3em; }
+h2 { font-size:clamp(1.4rem,4vw,2rem); text-transform:uppercase; }
+header { background:var(--ink); border-bottom:5px solid var(--volt); }
+nav { max-width:1000px; margin:auto; padding:12px 16px; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; }
+nav .brand { font-size:1.6rem; font-weight:900; color:var(--volt); text-decoration:none; margin-right:auto; letter-spacing:2px; }
+nav a, nav button { color:#fff; text-decoration:none; background:none; border:0; font:inherit; font-weight:700; cursor:pointer; }
+nav a:hover, nav button:hover { color:var(--volt); }
+nav a.cta { background:var(--volt); color:var(--ink); padding:6px 16px; border-radius:10px; border:3px solid var(--volt); }
+main { max-width:1000px; margin:auto; padding:24px 16px 70px; }
+.hero { background:var(--ink); color:#fff; border-radius:18px; padding:36px 26px; margin-bottom:26px; box-shadow:8px 8px 0 var(--volt); }
+.hero h1 { color:var(--volt); }
+.hero p { font-size:1.1rem; max-width:34em; }
+.btn { display:inline-block; background:var(--volt); color:var(--ink); padding:11px 22px; border-radius:12px; border:3px solid var(--ink); font:inherit; font-weight:900; text-transform:uppercase; letter-spacing:.5px; text-decoration:none; cursor:pointer; box-shadow:4px 4px 0 var(--ink); margin:4px 6px 4px 0; transition:transform .08s, box-shadow .08s; }
+.btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+.btn.alt { background:#fff; }
+.hero .btn { box-shadow:4px 4px 0 var(--coral); border-color:#fff; }
+.hero .btn.alt { border-color:var(--volt); }
+.grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+.card { background:#fff; border:3px solid var(--ink); border-radius:16px; padding:18px; box-shadow:6px 6px 0 var(--ink); }
 .card h3 { margin-top:0; }
-.tag { display:inline-block; background:#e3f2ea; color:var(--dark); border-radius:12px; padding:2px 10px; font-size:.8rem; }
+.tag { display:inline-block; background:var(--volt); color:var(--ink); border:2px solid var(--ink); border-radius:8px; padding:1px 10px; font-size:.8rem; font-weight:800; text-transform:uppercase; }
 .stats { display:flex; gap:24px; margin-top:16px; }
-.stats b { font-size:1.6rem; display:block; }
+.stats b { font-size:2rem; display:block; color:var(--volt); }
 .field { margin-bottom:14px; }
-label { display:block; font-weight:600; margin-bottom:4px; }
-input, select, textarea { width:100%; padding:10px; border:1px solid #c7d3cc; border-radius:8px; font:inherit; }
+label { display:block; font-weight:800; margin-bottom:4px; }
+input, select, textarea { width:100%; padding:11px; border:3px solid var(--ink); border-radius:10px; font:inherit; background:#fff; }
+input:focus, select:focus, textarea:focus { outline:none; box-shadow:0 0 0 4px var(--volt); }
 input[type=checkbox] { width:auto; margin-right:6px; }
-.err { color:#b3261e; display:block; }
-.help { color:#667; font-size:.85rem; }
-.msg { padding:12px 16px; border-radius:8px; margin-bottom:14px; }
-.msg.success { background:#d9f2e3; } .msg.error { background:#fde2e0; }
-table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; }
-th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #eee; }
-footer { text-align:center; color:#667; padding:20px; font-size:.9rem; }
+.err { color:#c4122f; font-weight:700; display:block; }
+.help { color:#555; font-size:.88rem; }
+.msg { padding:12px 16px; border-radius:12px; margin-bottom:14px; border:3px solid var(--ink); font-weight:700; }
+.msg.success { background:var(--volt); } .msg.error { background:var(--coral); color:#fff; }
+table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:3px solid var(--ink); border-radius:14px; overflow:hidden; }
+th { background:var(--ink); color:var(--volt); text-transform:uppercase; font-size:.85rem; }
+th, td { text-align:left; padding:10px 12px; border-bottom:2px solid #ddd; }
+footer { text-align:center; padding:22px; font-size:.9rem; background:var(--ink); color:#bbb; }
+footer a { color:var(--volt); }
+.welcome { display:grid; gap:26px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); align-items:center; }
+.welcome .hero { margin:0; }
+hr { border:0; border-top:3px dashed var(--ink); margin:16px 0; }
 </style>
 </head>
 <body>
 <header>
 <nav>
-  <a class="brand" href="{% url 'home' %}" style="display:flex;align-items:center;gap:8px"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#1b7f4b"/><path d="M60 92 L34 58 M60 92 L86 58" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="60" cy="38" r="12" fill="#f28c28"/></svg>SIKA</a>
+  <a class="brand" href="{% url 'home' %}" style="display:flex;align-items:center;gap:8px"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#D7FF3A"/><path d="M60 92 L34 58 M60 92 L86 58" stroke="#111" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="60" cy="38" r="12" fill="#FF4D5E"/></svg>SIKA</a>
   <a href="{% url 'programs' %}">Programs</a>
   <a href="{% url 'news' %}">News</a>
   <a href="{% url 'events' %}">Events</a>
@@ -67,6 +82,7 @@ footer { text-align:center; color:#667; padding:20px; font-size:.9rem; }
 <footer>&copy; SIKA - Youth Empowerment, Kenya | <a href="{% url 'privacy' %}">Privacy</a> | <a href="{% url 'safeguarding' %}">Child safeguarding</a></footer>
 </body>
 </html>
+
 
 
 

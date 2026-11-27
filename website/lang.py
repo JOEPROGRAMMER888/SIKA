@@ -192,3 +192,8 @@ def set_language(request, code):
     if code in ("sw", "en"):
         response.set_cookie(COOKIE, code, max_age=365 * 24 * 3600, samesite="Lax")
     return response
+
+EXACT.update({
+    "Your future starts here.": "Maisha yako ya baadaye huanzia hapa.",
+    "Skills, mentors and opportunities for young Kenyans. Log in or join SIKA today.": "Ujuzi, washauri na fursa kwa vijana wa Kenya. Ingia au jiunge na SIKA leo.",
+})

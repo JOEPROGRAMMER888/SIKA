@@ -1,0 +1,25 @@
+﻿{% extends "website/base.html" %}
+{% block title %}SIKA - Youth Empowerment{% endblock %}
+{% block content %}
+<section class="welcome">
+  <div class="hero">
+    <h1>Your future starts here.</h1>
+    <p>Skills, mentors and opportunities for young Kenyans. Log in or join SIKA today.</p>
+    <a class="btn alt" href="{% url 'programs' %}">See programs</a>
+    <a class="btn alt" href="{% url 'donate' %}">Donate</a>
+  </div>
+  <form method="post" action="{% url 'login' %}" class="card">
+    {% csrf_token %}
+    <h2 style="margin-top:0">Log in</h2>
+    <div class="field"><label for="id_username">Username</label>
+      <input type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" required></div>
+    <div class="field"><label for="id_password">Password</label>
+      <input type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" style="width:100%">Log in</button>
+    <p style="margin-bottom:0"><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+    <hr>
+    <p>New here?</p>
+    <a class="btn alt" href="{% url 'register' %}" style="width:100%;text-align:center">Join SIKA</a>
+  </form>
+</section>
+{% endblock %}
