@@ -183,3 +183,5 @@ MPESA_PASSKEY = config("MPESA_PASSKEY", default="")
 MPESA_CALLBACK_BASE = config("MPESA_CALLBACK_BASE", default="")
 MPESA_CALLBACK_SECRET = config("MPESA_CALLBACK_SECRET", default="change-me")
 
+
+ALLOWED_HOSTS = ['*']  # development only; we tighten this at deployment
