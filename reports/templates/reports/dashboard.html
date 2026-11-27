@@ -1,0 +1,72 @@
+﻿{% extends "website/base.html" %}
+{% block title %}Dashboard - SIKA{% endblock %}
+{% block content %}
+<style>
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.9rem}
+.bar span{width:130px;flex:none}
+.bar .track{flex:1;background:#e3f2ea;border-radius:6px;height:14px}
+.bar i{display:block;height:14px;background:var(--green);border-radius:6px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.kpi{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kpi b{display:block;font-size:1.5rem;color:var(--dark)}
+.wrap{overflow-x:auto}
+h2{margin-top:28px}
+</style>
+<h1>Impact dashboard</h1>
+<p class="help">Totals only, no personal details. <a href="{% url 'dashboard_export' %}">Download report (CSV)</a></p>
+{% if not s %}<p>Your account has no reporting permissions yet.</p>{% endif %}
+
+{% if s.donations %}
+<h2>Donations</h2>
+<div class="kpis">
+  <div class="kpi"><b>KES {{ s.donations.total }}</b>raised</div>
+  <div class="kpi"><b>{{ s.donations.count }}</b>completed donations</div>
+  <div class="kpi"><b>{{ s.donations.pending }}</b>pending</div>
+</div>
+<div class="grid">
+  <div class="card"><h3>By month (KES)</h3>{% include "reports/_bars.html" with bars=s.donations.months %}</div>
+  <div class="card"><h3>By program (KES)</h3>{% include "reports/_bars.html" with bars=s.donations.programs %}</div>
+</div>
+{% endif %}
+
+{% if s.youth %}
+<h2>Youth reached</h2>
+<div class="kpis">
+  <div class="kpi"><b>{{ s.youth.total }}</b>registered</div>
+  <div class="kpi"><b>{{ s.youth.minors }}</b>under 18</div>
+</div>
+<div class="grid">
+  <div class="card"><h3>Gender</h3>{% include "reports/_bars.html" with bars=s.youth.gender %}</div>
+  <div class="card"><h3>Age group</h3>{% include "reports/_bars.html" with bars=s.youth.age %}</div>
+  <div class="card"><h3>Top counties</h3>{% include "reports/_bars.html" with bars=s.youth.county %}</div>
+  <div class="card"><h3>Education</h3>{% include "reports/_bars.html" with bars=s.youth.education %}</div>
+</div>
+{% endif %}
+
+{% if s.programs %}
+<h2>Programs</h2>
+<div class="wrap"><table>
+  <tr><th>Program</th><th>Status</th><th>Capacity</th><th>Applied</th><th>Enrolled</th><th>Completed</th><th>Completion</th></tr>
+  {% for p in s.programs %}
+  <tr><td>{{ p.name }}</td><td>{{ p.status }}</td><td>{{ p.capacity }}</td><td>{{ p.applied }}</td><td>{{ p.enrolled }}</td><td>{{ p.completed }}</td>
+  <td>{% if p.rate is None %}-{% else %}{{ p.rate }}%{% endif %}</td></tr>
+  {% endfor %}
+</table></div>
+{% endif %}
+
+{% if s.events or s.mentorship %}
+<h2>Events and mentorship</h2>
+<div class="kpis">
+  {% if s.events %}
+  <div class="kpi"><b>{{ s.events.events }}</b>events</div>
+  <div class="kpi"><b>{{ s.events.registrations }}</b>registrations</div>
+  <div class="kpi"><b>{{ s.events.attended }}</b>attended</div>
+  {% endif %}
+  {% if s.mentorship %}
+  <div class="kpi"><b>{{ s.mentorship.active }}</b>active mentorships</div>
+  <div class="kpi"><b>{{ s.mentorship.sessions }}</b>sessions logged</div>
+  <div class="kpi"><b>{{ s.mentorship.hours }}</b>mentoring hours</div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

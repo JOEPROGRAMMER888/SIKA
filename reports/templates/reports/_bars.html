@@ -1,0 +1,5 @@
+﻿{% for b in bars %}
+<div class="bar"><span>{{ b.label }}</span><div class="track"><i style="width:{{ b.pct }}%"></i></div><b>{{ b.value }}</b></div>
+{% empty %}
+<p class="help">No data yet.</p>
+{% endfor %}
