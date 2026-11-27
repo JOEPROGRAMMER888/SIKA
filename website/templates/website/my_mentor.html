@@ -1,0 +1,21 @@
+﻿{% extends "website/base.html" %}
+{% block title %}My mentor - SIKA{% endblock %}
+{% block content %}
+<h1>My mentor</h1>
+{% for m in matches %}
+<div class="card" style="margin-bottom:16px">
+  <h3>{{ m.mentor }}</h3>
+  <span class="tag">{{ m.get_status_display }}</span>
+  <p class="help">Since {{ m.start_date|date:"d M Y" }}{% if m.mentor.expertise %} - {{ m.mentor.expertise }}{% endif %}</p>
+  {% if m.goals %}<p><b>Goals:</b> {{ m.goals }}</p>{% endif %}
+  <h4>Sessions</h4>
+  {% for s in m.sessions.all %}
+    <p>{{ s.date|date:"d M Y" }} ({{ s.duration_minutes }} min){% if s.notes %}: {{ s.notes }}{% endif %}</p>
+  {% empty %}
+    <p class="help">No sessions logged yet.</p>
+  {% endfor %}
+</div>
+{% empty %}
+<p>You have not been matched with a mentor yet. SIKA staff will contact you when a match is ready.</p>
+{% endfor %}
+{% endblock %}

@@ -1,22 +1,22 @@
 ﻿from django.contrib.auth.models import Group, Permission
 from django.core.management.base import BaseCommand
 
-# group -> app -> model -> allowed actions
+ALL = ["view", "add", "change", "delete"]
+EDIT = ["view", "add", "change"]
+
 GROUPS = {
     "Program Staff": {
-        "youth": {"youthprofile": ["view", "add", "change"]},
-        "programs": {
-            "program": ["view", "add", "change"],
-            "enrollment": ["view", "add", "change"],
-        },
+        "youth": {"youthprofile": EDIT},
+        "programs": {"program": EDIT, "enrollment": EDIT},
+        "events": {"event": EDIT, "eventregistration": EDIT},
+        "mentorship": {"mentor": EDIT, "mentorshipmatch": EDIT, "sessionlog": EDIT},
         "accounts": {"user": ["view"]},
     },
     "Finance": {
-        # Donation permissions get added here when we build M-Pesa donations.
         "programs": {"program": ["view"], "enrollment": ["view"]},
     },
     "Content Editor": {
-        # News/story permissions get added here when we build the website.
+        "content": {"post": ALL},
     },
 }
 
@@ -31,11 +31,7 @@ class Command(BaseCommand):
             for app, models in apps.items():
                 for model, actions in models.items():
                     for action in actions:
-                        perms.append(
-                            Permission.objects.get(
-                                content_type__app_label=app,
-                                codename=f"{action}_{model}",
-                            )
-                        )
+                        perms.append(Permission.objects.get(
+                            content_type__app_label=app, codename=f"{action}_{model}"))
             group.permissions.set(perms)
             self.stdout.write(self.style.SUCCESS(f"{group_name}: {len(perms)} permissions"))

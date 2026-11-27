@@ -42,6 +42,9 @@ INSTALLED_APPS = [
     'youth',
     'programs',
     'website',
+    'content',
+    'events',
+    'mentorship',
 ]
 
 MIDDLEWARE = [
@@ -147,3 +150,7 @@ REST_FRAMEWORK = {
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/my-applications/"
 LOGOUT_REDIRECT_URL = "/"
+
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

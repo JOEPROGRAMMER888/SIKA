@@ -1,0 +1,12 @@
+﻿{% extends "website/base.html" %}
+{% block title %}{{ post.title }} - SIKA{% endblock %}
+{% block content %}
+<p><a href="{% url 'news' %}">&larr; Back to news and stories</a></p>
+<article class="card">
+  <span class="tag">{{ post.get_kind_display }}</span>
+  <h1>{{ post.title }}</h1>
+  <p class="help">{{ post.published_at|date:"d M Y" }}</p>
+  {% if post.image %}<img src="{{ post.image.url }}" alt="" style="max-width:100%;border-radius:8px">{% endif %}
+  {{ post.body|linebreaks }}
+</article>
+{% endblock %}
