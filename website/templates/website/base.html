@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2758%27 fill=%27%231b7f4b%27/%3E%3Cpath d=%27M60 92 L34 58 M60 92 L86 58%27 stroke=%27white%27 stroke-width=%2710%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3Ccircle cx=%2760%27 cy=%2738%27 r=%2712%27 fill=%27%23f28c28%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}SIKA - Youth Empowerment{% endblock %}</title>
 <style>
@@ -41,7 +42,7 @@ footer { text-align:center; color:#667; padding:20px; font-size:.9rem; }
 <body>
 <header>
 <nav>
-  <a class="brand" href="{% url 'home' %}">SIKA</a>
+  <a class="brand" href="{% url 'home' %}" style="display:flex;align-items:center;gap:8px"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#1b7f4b"/><path d="M60 92 L34 58 M60 92 L86 58" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="60" cy="38" r="12" fill="#f28c28"/></svg>SIKA</a>
   <a href="{% url 'programs' %}">Programs</a>
   <a href="{% url 'news' %}">News</a>
   <a href="{% url 'events' %}">Events</a>
@@ -65,6 +66,7 @@ footer { text-align:center; color:#667; padding:20px; font-size:.9rem; }
 <footer>&copy; SIKA - Youth Empowerment, Kenya | <a href="{% url 'privacy' %}">Privacy</a> | <a href="{% url 'safeguarding' %}">Child safeguarding</a></footer>
 </body>
 </html>
+
 
 
 
