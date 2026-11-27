@@ -8,5 +8,7 @@ urlpatterns = [
     path("events/<int:pk>/register/", views.EventRegisterView.as_view()),
     path("my-mentor/", views.MyMentorView.as_view()),
     path("donate/", views.DonateView.as_view()),
+    path("donate/info/", views.DonateInfoView.as_view()),
     path("donate/<uuid:ref>/", views.DonationStatusView.as_view()),
 ]
+

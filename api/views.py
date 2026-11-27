@@ -80,20 +80,36 @@ class DonateThrottle(SimpleRateThrottle):
         return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
 
 
+class DonateInfoView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        manual = settings.MPESA_MODE == "manual"
+        return Response({"mode": "manual" if manual else "stk",
+                         "till": settings.MPESA_TILL if manual else ""})
+
+
 class DonateView(APIView):
     permission_classes = [AllowAny]
     throttle_classes = [DonateThrottle]
 
     def post(self, request):
+        manual = settings.MPESA_MODE == "manual"
         form = DonationForm(request.data)
         if not form.is_valid():
-            return Response(form.errors, status=status.HTTP_400_BAD_REQUEST)
+            errors = {k: [e["message"] for e in v] for k, v in form.errors.get_json_data().items()}
+            return Response(errors, status=status.HTTP_400_BAD_REQUEST)
         d = form.cleaned_data
+        if manual and not d["mpesa_code"]:
+            return Response(
+                {"mpesa_code": ["Pay to the Till first, then enter the confirmation code from the SMS."]},
+                status=status.HTTP_400_BAD_REQUEST)
         donation = Donation.objects.create(
             donor_name=d["donor_name"], email=d["email"], phone=d["phone"],
             amount=d["amount"], program=d["program"], method=Donation.Method.MPESA,
+            mpesa_receipt=d["mpesa_code"],
         )
-        if not (settings.MPESA_SIMULATE and settings.DEBUG):
+        if not manual and not (settings.MPESA_SIMULATE and settings.DEBUG):
             try:
                 result = stk_push(donation.phone, donation.amount, f"SIKA{donation.pk}", "Donation")
                 if result.get("ResponseCode") == "0":
@@ -112,7 +128,6 @@ class DonateView(APIView):
         return Response({"ref": str(donation.ref), "status": donation.status},
                         status=status.HTTP_201_CREATED)
 
-
 class DonationStatusView(APIView):
     permission_classes = [AllowAny]
 
@@ -120,3 +135,4 @@ class DonationStatusView(APIView):
         d = get_object_or_404(Donation, ref=ref)
         return Response({"ref": str(d.ref), "status": d.status, "amount": d.amount,
                          "mpesa_receipt": d.mpesa_receipt})
+

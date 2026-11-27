@@ -57,6 +57,7 @@ footer { text-align:center; color:#667; padding:20px; font-size:.9rem; }
     <a href="{% url 'login' %}">Log in</a>
     <a class="cta" href="{% url 'register' %}">Join SIKA</a>
   {% endif %}
+  {% if request.COOKIES.sika_lang == 'sw' %}<a href="/lang/en/?next={{ request.path|urlencode }}">English</a>{% else %}<a href="/lang/sw/?next={{ request.path|urlencode }}">Kiswahili</a>{% endif %}
 </nav>
 </header>
 <main>
@@ -66,6 +67,7 @@ footer { text-align:center; color:#667; padding:20px; font-size:.9rem; }
 <footer>&copy; SIKA - Youth Empowerment, Kenya | <a href="{% url 'privacy' %}">Privacy</a> | <a href="{% url 'safeguarding' %}">Child safeguarding</a></footer>
 </body>
 </html>
+
 
 
 

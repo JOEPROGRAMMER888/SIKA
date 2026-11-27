@@ -259,3 +259,5 @@ if config("EMAIL_HOST_USER", default=""):
         },
     }
 DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default=config("EMAIL_HOST_USER", default="") or "noreply@sika.local")
+
+MIDDLEWARE.append("website.lang.LanguageMiddleware")
