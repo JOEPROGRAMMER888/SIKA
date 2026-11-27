@@ -184,4 +184,55 @@ MPESA_CALLBACK_BASE = config("MPESA_CALLBACK_BASE", default="")
 MPESA_CALLBACK_SECRET = config("MPESA_CALLBACK_SECRET", default="change-me")
 
 
-ALLOWED_HOSTS = ['*']  # development only; we tighten this at deployment
+
+# ===== Production-ready settings (driven by .env) =====
+import dj_database_url
+from django.core.management.utils import get_random_secret_key
+
+DEBUG = config("DEBUG", default=False, cast=bool)
+SECRET_KEY = config("SECRET_KEY", default=get_random_secret_key() if DEBUG else "")
+if not DEBUG and not SECRET_KEY:
+    raise RuntimeError("Set SECRET_KEY in .env when DEBUG is False")
+ALLOWED_HOSTS = [h.strip() for h in config("ALLOWED_HOSTS", default="localhost,127.0.0.1").split(",")]
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in config("CSRF_TRUSTED_ORIGINS", default="").split(",") if o.strip()]
+
+if config("DATABASE_URL", default=""):
+    DATABASES = {"default": dj_database_url.parse(config("DATABASE_URL"), conn_max_age=600)}
+
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+if "whitenoise.middleware.WhiteNoiseMiddleware" not in MIDDLEWARE:
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# ===== Production-ready settings (driven by .env) =====
+import dj_database_url
+from django.core.management.utils import get_random_secret_key
+
+DEBUG = config("DEBUG", default=False, cast=bool)
+SECRET_KEY = config("SECRET_KEY", default=get_random_secret_key() if DEBUG else "")
+if not DEBUG and not SECRET_KEY:
+    raise RuntimeError("Set SECRET_KEY in .env when DEBUG is False")
+ALLOWED_HOSTS = [h.strip() for h in config("ALLOWED_HOSTS", default="localhost,127.0.0.1").split(",")]
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in config("CSRF_TRUSTED_ORIGINS", default="").split(",") if o.strip()]
+
+if config("DATABASE_URL", default=""):
+    DATABASES = {"default": dj_database_url.parse(config("DATABASE_URL"), conn_max_age=600)}
+
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+if "whitenoise.middleware.WhiteNoiseMiddleware" not in MIDDLEWARE:
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

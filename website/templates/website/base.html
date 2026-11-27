@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -62,9 +62,11 @@ footer { text-align:center; color:#667; padding:20px; font-size:.9rem; }
 {% for message in messages %}<div class="msg {{ message.tags }}">{{ message }}</div>{% endfor %}
 {% block content %}{% endblock %}
 </main>
-<footer>&copy; SIKA - Youth Empowerment, Kenya</footer>
+<footer>&copy; SIKA - Youth Empowerment, Kenya | <a href="{% url 'privacy' %}">Privacy</a> | <a href="{% url 'safeguarding' %}">Child safeguarding</a></footer>
 </body>
 </html>
+
+
 
 
 
