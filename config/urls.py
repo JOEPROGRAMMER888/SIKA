@@ -11,6 +11,7 @@ urlpatterns = [
     path("api/", include("api.urls")),
     path("privacy/", pages.privacy, name="privacy"),
     path("safeguarding/", pages.safeguarding, name="safeguarding"),
+    path("", include("website.auth_urls")),
     path("", include("reports.urls")),
     path("", include("donations.urls")),
     path("", include("website.extra_urls")),

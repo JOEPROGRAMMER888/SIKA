@@ -236,3 +236,26 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 3600
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+MPESA_MODE = config("MPESA_MODE", default="manual")
+MPESA_TILL = config("MPESA_TILL", default="")
+MPESA_TRANSACTION_TYPE = config("MPESA_TRANSACTION_TYPE", default="CustomerPayBillOnline")
+
+
+
+
+# ===== Email (new MAILERS format) =====
+if config("EMAIL_HOST_USER", default=""):
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": config("EMAIL_HOST", default="smtp.gmail.com"),
+                "port": config("EMAIL_PORT", default=587, cast=int),
+                "use_tls": True,
+                "username": config("EMAIL_HOST_USER"),
+                "password": config("EMAIL_HOST_PASSWORD", default=""),
+            },
+        },
+    }
+DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default=config("EMAIL_HOST_USER", default="") or "noreply@sika.local")

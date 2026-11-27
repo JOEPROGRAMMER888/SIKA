@@ -1,4 +1,4 @@
-﻿from datetime import date
+from datetime import date
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
@@ -10,6 +10,7 @@ User = get_user_model()
 
 class RegisterSerializer(serializers.Serializer):
     username = serializers.CharField(max_length=150)
+    email = serializers.EmailField()
     password = serializers.CharField(write_only=True, min_length=8)
     first_name = serializers.CharField(max_length=150)
     last_name = serializers.CharField(max_length=150)
@@ -28,6 +29,11 @@ class RegisterSerializer(serializers.Serializer):
     def validate_username(self, value):
         if User.objects.filter(username__iexact=value).exists():
             raise serializers.ValidationError("This username is already taken.")
+        return value
+
+    def validate_email(self, value):
+        if User.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError("This email is already registered.")
         return value
 
     def validate_password(self, value):
@@ -53,6 +59,7 @@ class RegisterSerializer(serializers.Serializer):
     def create(self, validated_data):
         user = User.objects.create_user(
             username=validated_data.pop("username"),
+            email=validated_data.pop("email"),
             password=validated_data.pop("password"),
             first_name=validated_data.pop("first_name"),
             last_name=validated_data.pop("last_name"),
@@ -74,3 +81,4 @@ class ProfileSerializer(serializers.ModelSerializer):
             "first_name", "last_name", "age", "date_of_birth", "gender", "county",
             "education_level", "skills", "interests",
         ]
+

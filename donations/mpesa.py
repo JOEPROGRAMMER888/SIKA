@@ -32,6 +32,8 @@ def _token():
 
 
 def stk_push(phone, amount, reference, description):
+    # For a Till: BusinessShortCode is the Store/HO number Safaricom gives you,
+    # PartyB is the Till number, and the type is CustomerBuyGoodsOnline.
     timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
     password = base64.b64encode(
         f"{settings.MPESA_SHORTCODE}{settings.MPESA_PASSKEY}{timestamp}".encode()
@@ -41,10 +43,10 @@ def stk_push(phone, amount, reference, description):
         "BusinessShortCode": settings.MPESA_SHORTCODE,
         "Password": password,
         "Timestamp": timestamp,
-        "TransactionType": "CustomerPayBillOnline",
+        "TransactionType": settings.MPESA_TRANSACTION_TYPE,
         "Amount": int(amount),
         "PartyA": phone,
-        "PartyB": settings.MPESA_SHORTCODE,
+        "PartyB": settings.MPESA_TILL or settings.MPESA_SHORTCODE,
         "PhoneNumber": phone,
         "CallBackURL": callback,
         "AccountReference": reference[:12],

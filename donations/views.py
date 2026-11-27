@@ -12,6 +12,10 @@ from .models import Donation
 from .mpesa import stk_push
 
 
+def _manual():
+    return settings.MPESA_MODE == "manual"
+
+
 def donate(request):
     initial = {}
     if request.user.is_authenticated:
@@ -21,12 +25,19 @@ def donate(request):
             "phone": getattr(request.user, "phone", ""),
         }
     form = DonationForm(request.POST or None, initial=initial)
+    ctx = {"form": form, "manual": _manual(), "till": settings.MPESA_TILL}
     if request.method == "POST" and form.is_valid():
         d = form.cleaned_data
+        if _manual() and not d["mpesa_code"]:
+            form.add_error("mpesa_code", "Pay to the Till first, then enter the confirmation code from the SMS.")
+            return render(request, "donations/donate.html", ctx)
         donation = Donation.objects.create(
             donor_name=d["donor_name"], email=d["email"], phone=d["phone"],
             amount=d["amount"], program=d["program"], method=Donation.Method.MPESA,
+            mpesa_receipt=d["mpesa_code"],
         )
+        if _manual():
+            return redirect("donation_status", ref=donation.ref)
         if settings.MPESA_SIMULATE and settings.DEBUG:
             messages.success(request, "Test mode: donation recorded as pending. Mark it completed in the admin.")
             return redirect("donation_status", ref=donation.ref)
@@ -43,12 +54,12 @@ def donate(request):
         donation.status = Donation.Status.FAILED
         donation.save()
         messages.error(request, "We could not start the M-Pesa payment. Please try again.")
-    return render(request, "donations/donate.html", {"form": form})
+    return render(request, "donations/donate.html", ctx)
 
 
 def donation_status(request, ref):
     donation = get_object_or_404(Donation, ref=ref)
-    return render(request, "donations/status.html", {"donation": donation})
+    return render(request, "donations/status.html", {"donation": donation, "manual": _manual()})
 
 
 @csrf_exempt

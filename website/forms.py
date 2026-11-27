@@ -1,4 +1,4 @@
-﻿from datetime import date
+from datetime import date
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
@@ -12,6 +12,7 @@ class RegisterForm(forms.Form):
     first_name = forms.CharField(max_length=150)
     last_name = forms.CharField(max_length=150)
     username = forms.CharField(max_length=150)
+    email = forms.EmailField(label="Email (used to reset your password)")
     password = forms.CharField(widget=forms.PasswordInput, help_text="At least 8 characters.")
     phone = forms.CharField(max_length=15, required=False)
     date_of_birth = forms.DateField(widget=forms.DateInput(attrs={"type": "date"}))
@@ -29,6 +30,12 @@ class RegisterForm(forms.Form):
         value = self.cleaned_data["username"]
         if User.objects.filter(username__iexact=value).exists():
             raise forms.ValidationError("This username is already taken.")
+        return value
+
+    def clean_email(self):
+        value = self.cleaned_data["email"].strip()
+        if User.objects.filter(email__iexact=value).exists():
+            raise forms.ValidationError("This email is already registered.")
         return value
 
     def clean_password(self):
@@ -55,7 +62,7 @@ class RegisterForm(forms.Form):
     def save(self):
         d = self.cleaned_data
         user = User.objects.create_user(
-            username=d["username"], password=d["password"],
+            username=d["username"], email=d["email"], password=d["password"],
             first_name=d["first_name"], last_name=d["last_name"],
             phone=d.get("phone", ""), role=User.Role.YOUTH,
         )
@@ -67,3 +74,4 @@ class RegisterForm(forms.Form):
             guardian_consent=d.get("guardian_consent", False), data_consent=True,
         )
         return user
+

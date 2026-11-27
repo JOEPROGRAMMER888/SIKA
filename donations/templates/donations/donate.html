@@ -2,17 +2,31 @@
 {% block title %}Donate - SIKA{% endblock %}
 {% block content %}
 <h1>Support young people</h1>
+{% if manual %}
+<div class="card" style="margin-bottom:16px">
+  <h3>How to give</h3>
+  <ol>
+    <li>Open <b>M-Pesa</b> on your phone and choose <b>Lipa na M-Pesa</b>, then <b>Buy Goods and Services</b>.</li>
+    <li>Enter Till number <b style="font-size:1.3rem">{{ till }}</b>.</li>
+    <li>Enter your amount and your M-Pesa PIN.</li>
+    <li>Copy the <b>confirmation code</b> from the SMS and enter it below, so we can match your gift.</li>
+  </ol>
+</div>
+{% else %}
 <p>Your gift funds training, mentorship and opportunities. You will get an M-Pesa prompt on your phone. Enter your PIN to finish.</p>
+{% endif %}
 <form method="post" class="card">
   {% csrf_token %}
   {{ form.non_field_errors }}
   {% for field in form %}
+  {% if field.name != "mpesa_code" or manual %}
   <div class="field">
     {{ field.label_tag }}{{ field }}
     {% if field.help_text %}<span class="help">{{ field.help_text }}</span>{% endif %}
     {% for e in field.errors %}<small class="err">{{ e }}</small>{% endfor %}
   </div>
+  {% endif %}
   {% endfor %}
-  <button class="btn" type="submit">Donate with M-Pesa</button>
+  <button class="btn" type="submit">{% if manual %}Submit my donation{% else %}Donate with M-Pesa{% endif %}</button>
 </form>
 {% endblock %}
