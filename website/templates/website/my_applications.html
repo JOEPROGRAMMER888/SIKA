@@ -1,0 +1,15 @@
+﻿{% extends "website/base.html" %}
+{% block title %}My applications - SIKA{% endblock %}
+{% block content %}
+<h1>My applications</h1>
+{% if enrollments %}
+<table>
+  <tr><th>Program</th><th>Status</th><th>Applied</th></tr>
+  {% for e in enrollments %}
+  <tr><td>{{ e.program.name }}</td><td><span class="tag">{{ e.get_status_display }}</span></td><td>{{ e.applied_at|date:"d M Y" }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>You have not applied to any program yet. <a href="{% url 'programs' %}">Browse programs</a></p>
+{% endif %}
+{% endblock %}

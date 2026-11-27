@@ -1,0 +1,18 @@
+﻿{% extends "website/base.html" %}
+{% block title %}Join SIKA{% endblock %}
+{% block content %}
+<h1>Join SIKA</h1>
+<p>Already registered? <a href="{% url 'login' %}">Log in</a></p>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+  <div class="field">
+    {{ field.label_tag }}{{ field }}
+    {% if field.help_text %}<span class="help">{{ field.help_text }}</span>{% endif %}
+    {% for e in field.errors %}<small class="err">{{ e }}</small>{% endfor %}
+  </div>
+  {% endfor %}
+  <button class="btn" type="submit">Create my account</button>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+﻿{% extends "website/base.html" %}
+{% block title %}Programs - SIKA{% endblock %}
+{% block content %}
+<h1>Open programs</h1>
+{% if programs %}
+<div class="grid">
+{% for p in programs %}
+  <div class="card">
+    <span class="tag">{{ p.get_program_type_display }}</span>
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.description }}</p>
+    {% if p.start_date %}<p class="help">Starts {{ p.start_date }}{% if p.end_date %} - ends {{ p.end_date }}{% endif %}</p>{% endif %}
+    <p class="help">{{ p.spots_left }} spots left</p>
+    {% if p.id in applied %}
+      <span class="tag">You have applied</span>
+    {% elif p.spots_left == 0 %}
+      <span class="tag">Full</span>
+    {% elif user.is_authenticated %}
+      <form method="post" action="{% url 'apply' p.id %}">{% csrf_token %}<button class="btn" type="submit">Apply</button></form>
+    {% else %}
+      <a class="btn" href="{% url 'login' %}?next={% url 'programs' %}">Log in to apply</a>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+{% else %}
+<p>No programs are open right now. Please check back soon.</p>
+{% endif %}
+{% endblock %}
