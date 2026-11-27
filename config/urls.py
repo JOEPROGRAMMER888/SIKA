@@ -7,6 +7,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/auth/", include("accounts.urls")),
     path("api/programs/", include("programs.urls")),
+    path("", include("donations.urls")),
     path("", include("website.extra_urls")),
     path("", include("website.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

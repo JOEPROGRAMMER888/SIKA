@@ -14,6 +14,7 @@ GROUPS = {
     },
     "Finance": {
         "programs": {"program": ["view"], "enrollment": ["view"]},
+        "donations": {"donation": EDIT},
     },
     "Content Editor": {
         "content": {"post": ALL},

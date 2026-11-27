@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'content',
     'events',
     'mentorship',
+    'donations',
 ]
 
 MIDDLEWARE = [
@@ -154,3 +155,15 @@ LOGOUT_REDIRECT_URL = "/"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+
+from decouple import config
+
+MPESA_ENV = config("MPESA_ENV", default="sandbox")
+MPESA_SIMULATE = config("MPESA_SIMULATE", default=True, cast=bool)
+MPESA_CONSUMER_KEY = config("MPESA_CONSUMER_KEY", default="")
+MPESA_CONSUMER_SECRET = config("MPESA_CONSUMER_SECRET", default="")
+MPESA_SHORTCODE = config("MPESA_SHORTCODE", default="174379")
+MPESA_PASSKEY = config("MPESA_PASSKEY", default="")
+MPESA_CALLBACK_BASE = config("MPESA_CALLBACK_BASE", default="")
+MPESA_CALLBACK_SECRET = config("MPESA_CALLBACK_SECRET", default="change-me")
