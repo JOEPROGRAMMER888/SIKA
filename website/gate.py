@@ -1,0 +1,24 @@
+﻿from django.shortcuts import redirect
+from django.utils.http import urlencode
+
+OPEN_EXACT = ("/",)
+OPEN_PREFIXES = (
+    "/admin/", "/api/", "/static/", "/media/",
+    "/login/", "/register/", "/password-reset/", "/reset/", "/lang/",
+    "/privacy/", "/safeguarding/",
+    "/donate/mpesa-callback/",
+)
+
+
+class LoginRequiredMiddleware:
+    """Anyone not logged in only sees the front page (login), sign-up and password reset."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        path = request.path
+        if (not request.user.is_authenticated and path not in OPEN_EXACT
+                and not path.startswith(OPEN_PREFIXES)):
+            return redirect("/?" + urlencode({"next": request.get_full_path()}))
+        return self.get_response(request)

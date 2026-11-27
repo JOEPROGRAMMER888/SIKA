@@ -58,11 +58,11 @@ hr { border:0; border-top:3px dashed var(--ink); margin:16px 0; }
 <header>
 <nav>
   <a class="brand" href="{% url 'home' %}" style="display:flex;align-items:center;gap:8px"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#D7FF3A"/><path d="M60 92 L34 58 M60 92 L86 58" stroke="#111" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="60" cy="38" r="12" fill="#FF4D5E"/></svg>SIKA</a>
-  <a href="{% url 'programs' %}">Programs</a>
-  <a href="{% url 'news' %}">News</a>
-  <a href="{% url 'events' %}">Events</a>
-  <a href="{% url 'donate' %}">Donate</a>
-  <a href="{% url 'donate' %}">Donate</a>
+{% if user.is_authenticated %}<a href="{% url 'programs' %}">Programs</a>{% endif %}
+{% if user.is_authenticated %}<a href="{% url 'news' %}">News</a>{% endif %}
+{% if user.is_authenticated %}<a href="{% url 'events' %}">Events</a>{% endif %}
+{% if user.is_authenticated %}<a href="{% url 'donate' %}">Donate</a>{% endif %}
+{% if user.is_authenticated %}<a href="{% url 'donate' %}">Donate</a>{% endif %}
   {% if user.is_authenticated %}
     <a href="{% url 'my_applications' %}">My applications</a>
     <a href="{% url 'my_mentor' %}">My mentor</a>
