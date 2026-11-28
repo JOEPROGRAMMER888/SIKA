@@ -4,11 +4,11 @@
 <style>
 .bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.9rem}
 .bar span{width:130px;flex:none}
-.bar .track{flex:1;background:#e3f2ea;border-radius:6px;height:14px}
-.bar i{display:block;height:14px;background:var(--green);border-radius:6px}
+.bar .track{flex:1;background:#fff;border:2px solid #111;border-radius:8px;height:18px}
+.bar i{display:block;height:14px;background:#FF4D5E;border-radius:5px}
 .kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
-.kpi{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.kpi b{display:block;font-size:1.5rem;color:var(--dark)}
+.kpi{background:#fff;border:3px solid #111;border-radius:14px;padding:14px;box-shadow:5px 5px 0 #111}
+.kpi b{display:block;font-size:1.8rem;font-family:'Archivo Black',sans-serif;font-weight:400;color:#111}
 .wrap{overflow-x:auto}
 h2{margin-top:28px}
 </style>
@@ -70,3 +70,4 @@ h2{margin-top:28px}
 </div>
 {% endif %}
 {% endblock %}
+

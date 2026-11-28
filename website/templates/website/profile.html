@@ -1,0 +1,22 @@
+﻿{% extends "website/base.html" %}
+{% block title %}My profile - SIKA{% endblock %}
+{% block content %}
+<h1>My profile</h1>
+<p class="help">Your name, date of birth and gender can only be changed by SIKA staff.</p>
+<form method="post" class="card">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+  <div class="field">
+    {{ field.label_tag }}{{ field }}
+    {% for e in field.errors %}<small class="err">{{ e }}</small>{% endfor %}
+  </div>
+  {% endfor %}
+  <button class="btn" type="submit">Save changes</button>
+</form>
+<div class="card" style="margin-top:24px">
+  <h2 style="margin-top:0">Delete my account</h2>
+  <p>You can ask us to erase your account and your data at any time.</p>
+  <a class="btn alt" href="{% url 'delete_account' %}">Delete my account</a>
+</div>
+{% endblock %}

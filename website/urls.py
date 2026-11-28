@@ -3,6 +3,10 @@ from django.contrib.auth import views as auth_views
 from . import views
 
 urlpatterns = [
+    path("apply/", views.apply_membership, name="apply_membership"),
+    path("set-password/", views.force_password_change, name="force_password_change"),
+    path("post-login/", views.post_login_router, name="post_login_router"),
+    path("community/", views.community_hub, name="community_hub"),
     path("", views.home, name="home"),
     path("programs/", views.programs, name="programs"),
     path("programs/<int:pk>/apply/", views.apply, name="apply"),

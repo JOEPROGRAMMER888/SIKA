@@ -1,0 +1,94 @@
+{% extends "website/base.html" %}
+{% block title %}Apply & Check Status - SIKA{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="tag" style="background:var(--volt);color:var(--ink);">ONBOARDING</span>
+  <h1>Join SIKA Kibra</h1>
+  <p>Submit your application and documents below. Once our staff reviews and approves your application, the system issues your permanent SIKA username and temporary password.</p>
+</section>
+
+<div class="grid" style="align-items:start;">
+  <div class="card">
+    <h2>1. Submit New Application</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="hidden" name="form_type" value="submit_app">
+      <div class="field">
+        <label>Full Name *</label>
+        <input type="text" name="full_name" required placeholder="e.g. Amina Hassan">
+      </div>
+      <div class="field">
+        <label>Email Address *</label>
+        <input type="email" name="email" required placeholder="amina@example.com">
+      </div>
+      <div class="field">
+        <label>Phone Number (WhatsApp/SMS) *</label>
+        <input type="text" name="phone" required placeholder="+254 7XX XXX XXX">
+      </div>
+      <div class="field">
+        <label>Applying As *</label>
+        <select name="role_applied">
+          <option value="youth">Youth Member</option>
+          <option value="mentor">Mentor</option>
+          <option value="staff">SIKA Staff / Officer</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>National ID / Birth Cert Number</label>
+        <input type="text" name="national_id_number" placeholder="Optional">
+      </div>
+      <div class="field">
+        <label>Motivation / Role Details *</label>
+        <textarea name="bio_or_motivation" rows="3" required placeholder="Tell us about your goals, skills, or department..."></textarea>
+      </div>
+      <div class="field">
+        <label>Identity Document (National ID / Passport / Birth Cert) *</label>
+        <input type="file" name="id_document" accept=".pdf,.jpg,.jpeg,.png" required>
+      </div>
+      <div class="field">
+        <label>Supporting Document (CV / Certificates - Optional)</label>
+        <input type="file" name="supporting_document" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+      </div>
+      <button class="btn" type="submit">Submit Application & Documents</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>2. Already Applied? Check Status</h2>
+    <p class="help">Enter the email and phone number you applied with to check your review status and collect your issued SIKA credentials.</p>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="form_type" value="check_status">
+      <div class="field">
+        <label>Application Email *</label>
+        <input type="email" name="check_email" required placeholder="amina@example.com">
+      </div>
+      <div class="field">
+        <label>Application Phone Number *</label>
+        <input type="text" name="check_phone" required placeholder="+254 7XX XXX XXX">
+      </div>
+      <button class="btn alt" type="submit">Check Review Status</button>
+    </form>
+
+    {% if checked_app %}
+      <hr>
+      <div style="padding:14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);">
+        <strong>Applicant:</strong> {{ checked_app.full_name }} ({{ checked_app.get_role_applied_display }})<br>
+        <strong>Status:</strong> <span class="tag">{{ checked_app.get_status_display }}</span>
+        {% if checked_app.status == "approved" and checked_app.issued_username %}
+          <div style="margin-top:12px;padding:12px;background:var(--volt);border:2px solid var(--ink);border-radius:10px;">
+            <strong>Your SIKA Credentials Are Ready!</strong><br>
+            Permanent SIKA Username: <code>{{ checked_app.issued_username }}</code><br>
+            Temporary Password: <code>{{ checked_app.issued_temp_password }}</code><br><br>
+            <a class="btn" href="{% url 'login' %}">Log In Now</a>
+          </div>
+        {% elif checked_app.status == "rejected" %}
+          <p style="margin-top:10px;color:var(--coral);">Notes: {{ checked_app.reviewer_notes|default:"Application declined." }}</p>
+        {% else %}
+          <p class="help" style="margin-top:10px;">Your documents are currently under review by SIKA staff. Check back shortly!</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

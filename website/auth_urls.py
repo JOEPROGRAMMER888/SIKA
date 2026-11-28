@@ -3,8 +3,11 @@ from django.urls import path, reverse_lazy
 from .auth_views import ThrottledReset
 from .lang import set_language
 from .welcome import entry
+from . import profile as profile_views
 
 urlpatterns = [
+    path("profile/", profile_views.profile, name="profile"),
+    path("profile/delete/", profile_views.delete_account, name="delete_account"),
     path("", entry, name="home_entry"),
     path("lang/<str:code>/", set_language, name="set_language"),
     path("password-reset/", ThrottledReset.as_view(
@@ -20,5 +23,6 @@ urlpatterns = [
     path("reset/done/", auth_views.PasswordResetCompleteView.as_view(
         template_name="website/password_reset_complete.html"), name="password_reset_complete"),
 ]
+
 
 

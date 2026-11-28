@@ -11,4 +11,5 @@ class User(AbstractUser):
         DONOR = "donor", "Donor"
 
     role = models.CharField(max_length=10, choices=Role.choices, default=Role.YOUTH)
+    must_change_password = models.BooleanField(default=False)
     phone = models.CharField(max_length=15, blank=True)

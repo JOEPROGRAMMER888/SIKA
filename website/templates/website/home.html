@@ -1,25 +1,79 @@
-﻿{% extends "website/base.html" %}
+{% extends "website/base.html" %}
 {% block content %}
 <section class="hero">
-  <h1>Empowering young people to build their future</h1>
-  <p>SIKA offers skills training, mentorship and opportunities for Kenyan youth. Join a program today.</p>
-  <a class="btn" href="{% url 'register' %}">Join SIKA</a>
-  <a class="btn alt" href="{% url 'programs' %}">See programs</a>
-  <div class="stats"><div><b>{{ youth_count }}</b>young people registered</div></div>
+  <span class="tag" style="background:var(--coral);color:#fff;border-color:#fff;margin-bottom:10px;">KIBRA, NAIROBI ? 2027 COHORT</span>
+  <h1>Your future starts here.</h1>
+  <p>Moving beyond recycled career advice. SIKA equips Kenyan youth aged 18?30 with 12-month venture &amp; workforce fellowships, practical financial literacy, mental health support, and real industry pathways.</p>
+  <div style="margin-top:16px;">
+    <a class="btn" href="{% url 'register' %}">Join SIKA</a>
+    <a class="btn alt" href="{% url 'programs' %}">Explore Fellowships</a>
+    <a class="btn" style="background:var(--coral);color:#fff;" href="{% url 'donate' %}">Support a Fellow</a>
+  </div>
+  <div class="stats">
+    <div><b>{{ youth_count }}</b>young people registered</div>
+    <div><b>2</b>12-month tracks</div>
+    <div><b>7 Days</b>Jan Summit in Kibra</div>
+  </div>
 </section>
-<h2>Open programs</h2>
+
+{% if events %}
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-top:10px;">
+  <h2>Upcoming Summit &amp; Events</h2>
+  <a href="{% url 'events' %}">View all events &rarr;</a>
+</div>
+<div class="grid" style="margin-bottom:28px;">
+{% for e in events %}
+  <div class="card" style="background:#fff;">
+    <span class="tag" style="background:var(--coral);color:#fff;">{{ e.venue }}</span>
+    <h3 style="margin-top:8px;">{{ e.title }}</h3>
+    <p class="help" style="font-weight:700;color:var(--ink);">{{ e.start|date:"M d, Y ? H:i" }}</p>
+    <p>{{ e.description|truncatewords:28 }}</p>
+    <a class="btn" href="{% url 'events' %}">RSVP / Details</a>
+  </div>
+{% endfor %}
+</div>
+{% endif %}
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;">
+  <h2>Flagship 12-Month Fellowships</h2>
+  <a href="{% url 'programs' %}">All programs &rarr;</a>
+</div>
 {% if programs %}
-<div class="grid">
+<div class="grid" style="margin-bottom:28px;">
 {% for p in programs %}
   <div class="card">
     <span class="tag">{{ p.get_program_type_display }}</span>
-    <h3>{{ p.name }}</h3>
-    <p>{{ p.description|truncatewords:25 }}</p>
-    <a href="{% url 'programs' %}">Learn more</a>
+    <h3 style="margin-top:8px;">{{ p.name }}</h3>
+    <p>{{ p.description|truncatewords:28 }}</p>
+    <p class="help"><strong>{{ p.spots_left }}</strong> spots remaining</p>
+    <a class="btn alt" href="{% url 'programs' %}">Learn more &amp; Apply</a>
   </div>
 {% endfor %}
 </div>
 {% else %}
 <p>No programs are open right now. Please check back soon.</p>
 {% endif %}
+
+{% if posts %}
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;">
+  <h2>News &amp; Kibra Stories</h2>
+  <a href="{% url 'news' %}">Read all stories &rarr;</a>
+</div>
+<div class="grid" style="margin-bottom:28px;">
+{% for post in posts %}
+  <div class="card">
+    <span class="tag">{{ post.get_kind_display }}</span>
+    <h3 style="margin-top:8px;">{{ post.title }}</h3>
+    <p>{{ post.summary|default:post.body|truncatewords:25 }}</p>
+    <a href="{% url 'news' %}">Read full story &rarr;</a>
+  </div>
+{% endfor %}
+</div>
+{% endif %}
+
+<section class="card" style="background:var(--volt);margin-top:16px;">
+  <h2 style="margin-top:0;">Fund a Kibra Fellow</h2>
+  <p style="font-weight:500;max-width:42em;">Every contribution directly powers internet workstations, mentorship clinics, and 3-month paid apprenticeships for young builders in Kibra. Give instantly via M-Pesa Till or card.</p>
+  <a class="btn" style="background:var(--ink);color:var(--volt);" href="{% url 'donate' %}">Donate via M-Pesa / Card</a>
+</section>
 {% endblock %}

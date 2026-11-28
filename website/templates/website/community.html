@@ -1,0 +1,90 @@
+{% extends "website/base.html" %}
+{% block title %}Hub Lounge - SIKA{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="tag" style="background:var(--coral);color:#fff;border-color:#fff;">KIBRA HUB LOUNGE</span>
+  <h1>Community Chat Hall</h1>
+  <p>Connect with fellow builders, ask mentors questions, and reserve your Kibra workstation.</p>
+</section>
+
+<div class="grid" style="margin-bottom:28px;">
+  <div>
+    <h2>Chat Rooms</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+      {% for r in rooms %}
+        <a class="btn {% if active_room and active_room.id != r.id %}alt{% endif %}" href="?room={{ r.id }}">#{{ r.name }}</a>
+      {% endfor %}
+    </div>
+
+    {% if active_room %}
+    <div class="card">
+      <span class="tag">#{{ active_room.slug }}</span>
+      <h3 style="margin-top:8px;">{{ active_room.name }}</h3>
+      <p class="help">{{ active_room.description }}</p>
+      <hr>
+      <div style="max-height:360px;overflow-y:auto;margin-bottom:14px;">
+        {% for m in chat_messages %}
+          <div style="padding:10px;border:2px solid var(--ink);border-radius:10px;margin-bottom:8px;background:var(--paper);">
+            <strong>{{ m.sender.get_full_name|default:m.sender.username }}</strong>
+            <span class="help" style="float:right;">{{ m.created_at|date:"M d, H:i" }}</span>
+            <p style="margin:4px 0 0;">{{ m.body }}</p>
+          </div>
+        {% empty %}
+          <p class="help">No messages yet. Start the conversation!</p>
+        {% endfor %}
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="chat">
+        <input type="hidden" name="room_id" value="{{ active_room.id }}">
+        <div class="field">
+          <input type="text" name="body" placeholder="Write a message to #{{ active_room.slug }}..." required>
+        </div>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  <div>
+    <h2>Book Kibra Hub Space</h2>
+    <div class="card">
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="book">
+        <div class="field">
+          <label>Resource</label>
+          <select name="resource">
+            <option value="desk">Co-Working Desk</option>
+            <option value="laptop">Hub Laptop</option>
+            <option value="pod">Quiet Call Pod</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input type="date" name="date" required>
+        </div>
+        <div class="field">
+          <label>Time Slot</label>
+          <select name="time_slot">
+            <option value="09:00 - 12:00">09:00 - 12:00</option>
+            <option value="13:00 - 16:00">13:00 - 16:00</option>
+            <option value="16:00 - 18:30">16:00 - 18:30</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Reserve Slot</button>
+      </form>
+    </div>
+
+    {% if bookings %}
+    <h3 style="margin-top:20px;">My Hub Bookings</h3>
+    {% for b in bookings %}
+      <div class="card" style="margin-bottom:10px;">
+        <strong>{{ b.get_resource_display }}</strong> ? {{ b.date }} ({{ b.time_slot }})
+        <span class="tag" style="float:right;">{{ b.status }}</span>
+      </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -9,7 +9,6 @@ from .serializers import ProgramSerializer, EnrollmentSerializer, ACTIVE
 
 
 class ProgramListView(generics.ListAPIView):
-    permission_classes = [AllowAny]
     serializer_class = ProgramSerializer
     queryset = Program.objects.filter(status=Program.Status.OPEN)
 
@@ -40,3 +39,4 @@ class MyEnrollmentsView(generics.ListAPIView):
 
     def get_queryset(self):
         return Enrollment.objects.filter(youth__user=self.request.user).select_related("program")
+

@@ -1,0 +1,32 @@
+﻿{% extends "admin/index.html" %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<style>
+.portal-hi { font-family:"Archivo Black","Space Grotesk",system-ui,sans-serif; font-size:2.2rem; text-transform:uppercase; margin:0; color:#111; }
+.portal-role { display:inline-block; margin:6px 0 18px; background:#D7FF3A; border:2px solid #111; border-radius:8px; padding:2px 12px; font-weight:700; text-transform:uppercase; font-size:.8rem; }
+.portal-cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); margin-bottom:18px; }
+.portal-card { display:block; background:#fff; border:3px solid #111; border-radius:14px; padding:14px; box-shadow:5px 5px 0 #111; text-decoration:none; color:#111; }
+.portal-card:hover { transform:translate(2px,2px); box-shadow:3px 3px 0 #111; }
+.portal-card b { display:block; font-family:"Archivo Black",system-ui,sans-serif; font-weight:400; font-size:2.4rem; line-height:1; }
+.portal-card span { font-weight:700; }
+.portal-card.hot { background:#FF4D5E; color:#fff; }
+.portal-actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px; }
+.portal-actions a { background:#D7FF3A; color:#111; border:3px solid #111; border-radius:10px; padding:8px 16px; font-weight:700; text-transform:uppercase; text-decoration:none; box-shadow:3px 3px 0 #111; }
+.portal-actions a:hover { background:#c4ea2b; }
+</style>
+<h1 class="portal-hi">Hi, {{ user.first_name|default:user.username }}</h1>
+<span class="portal-role">{% if user.is_superuser %}Super admin{% else %}{% for g in user.groups.all %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% empty %}Staff{% endfor %}{% endif %}</span>
+{% if portal_cards %}
+<div class="portal-cards">
+  {% for c in portal_cards %}
+  <a class="portal-card{% if c.hot %} hot{% endif %}" href="{{ c.url }}"><b>{{ c.value }}</b><span>{{ c.label }}</span></a>
+  {% endfor %}
+</div>
+{% endif %}
+{% if portal_actions %}
+<div class="portal-actions">
+  {% for a in portal_actions %}<a href="{{ a.url }}">{{ a.label }}</a>{% endfor %}
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

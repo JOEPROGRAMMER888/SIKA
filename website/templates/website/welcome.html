@@ -19,6 +19,8 @@
     <hr>
     <p>New here?</p>
     <a class="btn alt" href="{% url 'register' %}" style="width:100%;text-align:center">Join SIKA</a>
+    {% if public_donations %}<a class="btn" href="{% url 'donate' %}" style="width:100%;text-align:center;margin-top:10px">Donate</a>{% endif %}
   </form>
 </section>
 {% endblock %}
+

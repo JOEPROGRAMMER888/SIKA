@@ -2,6 +2,7 @@
 from . import views
 
 urlpatterns = [
+    path("config/", views.ConfigView.as_view()),
     path("news/", views.PostListView.as_view()),
     path("news/<slug:slug>/", views.PostDetailView.as_view()),
     path("events/", views.EventListView.as_view()),
@@ -11,4 +12,5 @@ urlpatterns = [
     path("donate/info/", views.DonateInfoView.as_view()),
     path("donate/<uuid:ref>/", views.DonationStatusView.as_view()),
 ]
+
 

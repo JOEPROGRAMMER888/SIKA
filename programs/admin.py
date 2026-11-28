@@ -1,24 +1,32 @@
-﻿from django.contrib import admin
+from django.contrib import admin
+from unfold.admin import ModelAdmin
+from unfold.decorators import display
 from .models import Program, Enrollment
 
-
 @admin.register(Program)
-class ProgramAdmin(admin.ModelAdmin):
-    list_display = ("name", "program_type", "status", "start_date", "capacity")
-    list_editable = ("status",)
+class ProgramAdmin(ModelAdmin):
+    list_display = ("name", "program_type", "start_date", "end_date", "capacity", "display_status")
     list_filter = ("program_type", "status")
-    actions = ["mark_open", "mark_draft"]
+    search_fields = ("name", "description")
+    fieldsets = (
+        ("Program Overview", {"fields": ("name", "program_type", "status", "capacity")}),
+        ("Schedule & Curriculum", {"fields": ("start_date", "end_date", "description")}),
+    )
 
-    @admin.action(description="Open selected programs for applications")
-    def mark_open(self, request, queryset):
-        queryset.update(status=Program.Status.OPEN)
-
-    @admin.action(description="Set selected programs back to Draft")
-    def mark_draft(self, request, queryset):
-        queryset.update(status=Program.Status.DRAFT)
-
+    @display(description="Status", label={"open": "success", "closed": "danger"})
+    def display_status(self, obj):
+        return obj.status
 
 @admin.register(Enrollment)
-class EnrollmentAdmin(admin.ModelAdmin):
-    list_display = ("youth", "program", "status", "applied_at")
+class EnrollmentAdmin(ModelAdmin):
+    list_display = ("youth", "program", "display_status", "applied_at")
     list_filter = ("status", "program")
+    actions = ["approve_applications"]
+
+    @display(description="Status", label={"applied": "warning", "approved": "success", "rejected": "danger", "completed": "info"})
+    def display_status(self, obj):
+        return obj.status
+
+    @admin.action(description="Approve selected fellowship applications")
+    def approve_applications(self, request, queryset):
+        queryset.update(status="approved")

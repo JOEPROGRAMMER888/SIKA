@@ -3,7 +3,7 @@ from django.conf import settings
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import generics, status
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
@@ -22,8 +22,10 @@ def _live_posts():
     return Post.objects.filter(published=True, published_at__lte=timezone.now())
 
 
+DONATION_PERMS = [AllowAny] if settings.PUBLIC_DONATIONS else [IsAuthenticated]
+
+
 class PostListView(generics.ListAPIView):
-    permission_classes = [AllowAny]
     serializer_class = PostSerializer
 
     def get_queryset(self):
@@ -33,7 +35,6 @@ class PostListView(generics.ListAPIView):
 
 
 class PostDetailView(generics.RetrieveAPIView):
-    permission_classes = [AllowAny]
     serializer_class = PostSerializer
     lookup_field = "slug"
 
@@ -42,7 +43,6 @@ class PostDetailView(generics.RetrieveAPIView):
 
 
 class EventListView(generics.ListAPIView):
-    permission_classes = [AllowAny]
     serializer_class = EventSerializer
 
     def get_queryset(self):
@@ -81,7 +81,7 @@ class DonateThrottle(SimpleRateThrottle):
 
 
 class DonateInfoView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = DONATION_PERMS
 
     def get(self, request):
         manual = settings.MPESA_MODE == "manual"
@@ -90,7 +90,7 @@ class DonateInfoView(APIView):
 
 
 class DonateView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = DONATION_PERMS
     throttle_classes = [DonateThrottle]
 
     def post(self, request):
@@ -129,10 +129,18 @@ class DonateView(APIView):
                         status=status.HTTP_201_CREATED)
 
 class DonationStatusView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = DONATION_PERMS
 
     def get(self, request, ref):
         d = get_object_or_404(Donation, ref=ref)
         return Response({"ref": str(d.ref), "status": d.status, "amount": d.amount,
                          "mpesa_receipt": d.mpesa_receipt})
 
+
+
+
+class ConfigView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        return Response({"public_donations": settings.PUBLIC_DONATIONS})

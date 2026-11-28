@@ -1,0 +1,103 @@
+﻿{% extends "admin/base.html" %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:"SIKA Staff" }}{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root, html[data-theme="light"], html[data-theme="dark"] {
+  --font-family-primary: "Space Grotesk", system-ui, "Segoe UI", Arial, sans-serif;
+  --primary:#111; --secondary:#111; --accent:#D7FF3A; --primary-fg:#fff;
+  --body-fg:#111; --body-bg:#F4F1EA; --body-quiet-color:#555; --body-loud-color:#000;
+  --header-color:#fff; --header-branding-color:#D7FF3A; --header-bg:#111; --header-link-color:#fff;
+  --breadcrumbs-fg:#D7FF3A; --breadcrumbs-link-fg:#fff; --breadcrumbs-bg:#222;
+  --link-fg:#111; --link-hover-color:#FF4D5E; --link-selected-fg:#111;
+  --hairline-color:#ddd; --border-color:#111; --error-fg:#c4122f;
+  --message-success-bg:#D7FF3A; --message-warning-bg:#ffe08a; --message-error-bg:#ffd0d5;
+  --darkened-bg:#ebe7dc; --selected-bg:#fffbd1; --selected-row:#fffbd1;
+  --button-fg:#111; --button-bg:#D7FF3A; --button-hover-bg:#c4ea2b;
+  --default-button-bg:#111; --default-button-hover-bg:#333;
+  --close-button-bg:#777; --close-button-hover-bg:#555;
+  --delete-button-bg:#FF4D5E; --delete-button-hover-bg:#e03a4b;
+  --object-tools-fg:#111; --object-tools-bg:#D7FF3A; --object-tools-hover-bg:#c4ea2b;
+  color-scheme: light;
+}
+body { background:#F4F1EA; font-family:var(--font-family-primary); }
+.theme-toggle { display:none !important; }
+h1, h2, h3, #site-name, .module caption, .module h2 { font-family:"Archivo Black","Space Grotesk",system-ui,sans-serif; font-weight:400; }
+h1 { text-transform:uppercase; letter-spacing:-.01em; font-size:1.7rem; color:#111; }
+
+#header { background:#111; border-bottom:5px solid #D7FF3A; flex-wrap:wrap; }
+#header #branding { order:1; }
+#site-name a, #site-name a:link, #site-name a:visited { color:#D7FF3A; text-transform:uppercase; letter-spacing:3px; font-size:1.5rem; }
+.sika-links { order:2; margin:0 auto 0 28px; display:flex; gap:18px; }
+.sika-links a { color:#fff; font-weight:700; text-decoration:none; border-bottom:3px solid transparent; }
+.sika-links a:hover { color:#D7FF3A; border-bottom-color:#D7FF3A; }
+#user-tools { order:3; }
+#user-tools a { border-bottom:0; color:#fff; font-weight:700; }
+#user-tools a:hover { color:#D7FF3A; }
+div.breadcrumbs { background:#222; color:#D7FF3A; font-weight:700; }
+
+.module { border:3px solid #111; border-radius:14px; box-shadow:6px 6px 0 #111; overflow:hidden; background:#fff; margin-bottom:26px; }
+.module caption, .module h2, .inline-group h2 { background:#111; color:#D7FF3A; text-transform:uppercase; letter-spacing:.5px; font-size:.95rem; padding:10px 14px; }
+.module caption a.section:link, .module caption a.section:visited { color:#D7FF3A; }
+#content-related .module { box-shadow:none; }
+.dashboard #content { width:auto; }
+.dashboard .module table th a, .dashboard .module table td a { font-weight:700; }
+.dashboard .module tr:hover { background:#fffbd1; }
+a.addlink, a.changelink { font-weight:700; }
+
+#changelist table thead th { background:#111; color:#D7FF3A; text-transform:uppercase; font-size:.8rem; letter-spacing:.4px; border-bottom:0; }
+#changelist table thead th a:link, #changelist table thead th a:visited { color:#D7FF3A; }
+#changelist table thead th.sorted { background:#222; }
+#changelist table tbody tr:hover td, #changelist table tbody tr:hover th { background:#fffbd1; }
+#changelist .actions { background:#ebe7dc; border-top:2px solid #111; border-bottom:2px solid #111; }
+#changelist-filter { background:#fff; border:3px solid #111; border-radius:14px; box-shadow:4px 4px 0 #111; overflow:hidden; }
+#changelist-filter h2 { background:#111; color:#D7FF3A; }
+#changelist-filter li.selected a { color:#FF4D5E; font-weight:700; }
+.paginator { font-weight:700; }
+.paginator a:link, .paginator a:visited { background:#111; color:#D7FF3A; border-radius:6px; }
+.paginator .this-page { background:#D7FF3A; color:#111; border-radius:6px; }
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background:#D7FF3A; color:#111; border:3px solid #111; border-radius:10px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.4px; box-shadow:3px 3px 0 #111; padding:8px 16px; cursor:pointer; }
+.button:hover, input[type=submit]:hover, input[type=button]:hover, a.button:hover { background:#c4ea2b; }
+.button.default, input[type=submit].default, .submit-row input.default { background:#111; color:#D7FF3A; }
+.button.default:hover, input[type=submit].default:hover { background:#333; }
+.submit-row a.deletelink, .submit-row a.deletelink:link { background:#FF4D5E; color:#fff; border:3px solid #111; border-radius:10px; box-shadow:3px 3px 0 #111; font-weight:700; text-transform:uppercase; }
+.object-tools a:link, .object-tools a:visited { background:#D7FF3A; color:#111; border:3px solid #111; border-radius:10px; font-weight:700; text-transform:uppercase; }
+.object-tools a:hover { background:#c4ea2b; }
+
+input[type=text], input[type=password], input[type=email], input[type=url], input[type=number], input[type=tel],
+input[type=date], input[type=time], textarea, select, .vTextField {
+  border:3px solid #111; border-radius:10px; padding:7px 10px; background:#fff; color:#111; }
+input:focus, textarea:focus, select:focus { outline:none; box-shadow:0 0 0 4px #D7FF3A; border-color:#111; }
+fieldset.module { box-shadow:none; }
+label, .form-row label { font-weight:700; }
+.help, .help-tooltip, form .aligned p.help { color:#555; }
+.errornote, ul.errorlist li { background:#ffd0d5; color:#c4122f; border:2px solid #c4122f; border-radius:10px; font-weight:700; }
+.messagelist li { border:3px solid #111; border-radius:12px; margin:0 0 10px; font-weight:700; color:#111; }
+
+.login #container { border:3px solid #111; border-radius:18px; box-shadow:8px 8px 0 #111; overflow:hidden; background:#fff; margin-top:8vh; }
+.login #header { border-bottom:5px solid #D7FF3A; }
+.login #content { padding:22px 28px; }
+.login .submit-row { text-align:center; }
+.login .submit-row input { width:100%; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:"SIKA" }}</a></div>
+{% endblock %}
+
+{% block nav-global %}
+{% if user.is_authenticated and user.is_staff %}
+<div class="sika-links">
+  <a href="{% url 'admin:index' %}">Home</a>
+  <a href="/dashboard/">Impact dashboard</a>
+  <a href="/" target="_blank">Website</a>
+</div>
+{% endif %}
+{% endblock %}

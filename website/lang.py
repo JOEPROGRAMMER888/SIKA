@@ -197,3 +197,18 @@ EXACT.update({
     "Your future starts here.": "Maisha yako ya baadaye huanzia hapa.",
     "Skills, mentors and opportunities for young Kenyans. Log in or join SIKA today.": "Ujuzi, washauri na fursa kwa vijana wa Kenya. Ingia au jiunge na SIKA leo.",
 })
+
+EXACT.update({
+    "Profile": "Wasifu", "My profile": "Wasifu wangu",
+    "Your name, date of birth and gender can only be changed by SIKA staff.": "Jina lako, tarehe ya kuzaliwa na jinsia vinaweza kubadilishwa na wafanyakazi wa SIKA pekee.",
+    "Save changes": "Hifadhi mabadiliko", "Delete my account": "Futa akaunti yangu",
+    "You can ask us to erase your account and your data at any time.": "Unaweza kuomba tufute akaunti yako na taarifa zako wakati wowote.",
+    "This permanently deletes your account, applications, event registrations and mentoring records. It cannot be undone.": "Hii inafuta kabisa akaunti yako, maombi, usajili wa matukio na rekodi za ushauri. Haiwezi kurudishwa.",
+    "Yes, delete everything": "Ndiyo, futa kila kitu", "Cancel": "Ghairi",
+    "Email (used to reset your password)": "Barua pepe (kwa kubadilisha nenosiri)",
+    "Profile updated.": "Wasifu umesasishwa.",
+    "Your account and data have been deleted.": "Akaunti yako na taarifa zako zimefutwa.",
+    "That password is not correct.": "Nenosiri hilo si sahihi.",
+    "Only youth accounts have a profile page.": "Akaunti za vijana pekee ndizo zina ukurasa wa wasifu.",
+    "Staff accounts must be removed by an administrator.": "Akaunti za wafanyakazi zinaondolewa na msimamizi.",
+})
