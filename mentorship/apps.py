@@ -1,5 +1,9 @@
-from django.apps import AppConfig
+﻿from django.apps import AppConfig
 
 
 class MentorshipConfig(AppConfig):
-    name = 'mentorship'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "mentorship"
+
+    def ready(self):
+        import mentorship.signals  # noqa: F401

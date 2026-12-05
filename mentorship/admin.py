@@ -1,5 +1,5 @@
 ﻿from django.contrib import admin
-from .models import Mentor, MentorshipMatch, SessionLog
+from .models import Mentor, MentorshipMatch, SessionLog, Notification
 
 
 class SessionLogInline(admin.TabularInline):
@@ -18,3 +18,9 @@ class MentorshipMatchAdmin(admin.ModelAdmin):
     list_display = ("mentor", "youth", "status", "start_date")
     list_filter = ("status", "mentor")
     inlines = [SessionLogInline]
+
+
+@admin.register(Notification)
+class NotificationAdmin(admin.ModelAdmin):
+    list_display = ("user", "title", "is_read", "created_at")
+    list_filter = ("is_read",)

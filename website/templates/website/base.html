@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -81,12 +81,19 @@ h1,h2,h3,h4,th,.brand,nav .brand,.btn{font-family:"Archivo Black","Space Grotesk
 </nav>
 </header>
 <main>
+{% for n in unread_notifications %}
+<div class="msg success" id="notif-{{ n.id }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+  <div><strong>{{ n.title }}</strong> — {{ n.message }}</div>
+  <button type="button" onclick="fetch('{% url 'mark_notifications_read' %}',{method:'POST',headers:{'X-CSRFToken':'{{ csrf_token }}','Content-Type':'application/x-www-form-urlencoded'},body:'id={{ n.id }}'}).then(()=>document.getElementById('notif-{{ n.id }}').remove())" style="background:#111;color:#D7FF3A;border:0;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:700;">Dismiss</button>
+</div>
+{% endfor %}
 {% for message in messages %}<div class="msg {{ message.tags }}">{{ message }}</div>{% endfor %}
 {% block content %}{% endblock %}
 </main>
 <footer>&copy; SIKA - Youth Empowerment, Kenya | <a href="{% url 'privacy' %}">Privacy</a> | <a href="{% url 'safeguarding' %}">Child safeguarding</a></footer>
 </body>
 </html>
+
 
 
 

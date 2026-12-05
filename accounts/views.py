@@ -8,6 +8,10 @@ from .serializers import RegisterSerializer, ProfileSerializer
 
 
 class RegisterView(APIView):
+    def post(self, request):
+        return Response({'detail': 'Direct registration is disabled. Please submit a membership application.'}, status=403)
+
+class _DisabledRegisterView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -25,3 +29,4 @@ class MeView(generics.RetrieveAPIView):
 
     def get_object(self):
         return get_object_or_404(YouthProfile, user=self.request.user)
+

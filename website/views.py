@@ -1,4 +1,4 @@
-from django.utils import timezone
+﻿from django.utils import timezone
 from events.models import Event
 from content.models import Post
 from django.contrib import messages
@@ -64,6 +64,9 @@ def apply(request, pk):
 
 
 def register(request):
+    return redirect('apply_membership')
+
+def _disabled_register(request):
     form = RegisterForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.save()
@@ -165,3 +168,4 @@ def post_login_router(request):
     if request.user.is_staff:
         return redirect("/admin/")
     return redirect("home")
+

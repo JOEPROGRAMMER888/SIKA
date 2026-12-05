@@ -1,0 +1,49 @@
+﻿{% extends "website/base.html" %}
+{% block title %}My Mentees{% endblock %}
+{% block content %}
+<h1>My Mentees</h1>
+<p>View your assigned mentees and log mentorship sessions.</p>
+
+{% if mentee_cards %}
+  {% for item in mentee_cards %}
+    <div style="border:1px solid #ddd;border-radius:12px;padding:16px;margin-bottom:20px;background:#fff;">
+      <h2 style="margin-top:0;">{{ item.mentee.get_full_name|default:item.mentee.username }}</h2>
+      <p style="color:#555;margin:4px 0;">
+        Email: {{ item.mentee.email|default:"—" }} | Phone: {{ item.mentee.phone|default:"—" }}
+      </p>
+
+      <form method="post" style="margin-top:12px;padding-top:12px;border-top:1px solid #eee;">
+        {% csrf_token %}
+        <input type="hidden" name="match_id" value="{{ item.match.id }}">
+        <div style="margin-bottom:8px;">
+          <label><strong>Session Date</strong></label><br>
+          <input type="date" name="session_date" required style="padding:8px;width:100%;max-width:260px;">
+        </div>
+        <div style="margin-bottom:8px;">
+          <label><strong>Topic Covered</strong></label><br>
+          <input type="text" name="topic" placeholder="e.g., Career planning & CV review" required style="padding:8px;width:100%;">
+        </div>
+        <div style="margin-bottom:8px;">
+          <label><strong>Session Notes & Next Steps</strong></label><br>
+          <textarea name="notes" rows="3" placeholder="Key takeaways, goals, follow-ups..." style="padding:8px;width:100%;"></textarea>
+        </div>
+        <button type="submit" class="btn">Log Session</button>
+      </form>
+
+      {% if item.sessions %}
+        <h3 style="margin-top:16px;">Logged Sessions ({{ item.sessions|length }})</h3>
+        <ul>
+          {% for s in item.sessions %}
+            <li style="margin-bottom:6px;">
+              <strong>{{ s.session_date }} — {{ s.topic }}</strong>
+              {% if s.notes %}<br><span style="color:#555;">{{ s.notes }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <p>You do not have any active mentees assigned yet.</p>
+{% endif %}
+{% endblock %}

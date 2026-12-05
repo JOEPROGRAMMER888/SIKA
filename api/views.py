@@ -1,4 +1,5 @@
-﻿import requests
+﻿from rest_framework import permissions
+import requests
 from django.conf import settings
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -144,3 +145,179 @@ class ConfigView(APIView):
 
     def get(self, request):
         return Response({"public_donations": settings.PUBLIC_DONATIONS})
+
+from rest_framework.parsers import MultiPartParser, FormParser
+from onboarding.models import MembershipApplication
+
+
+class MembershipApplyView(APIView):
+    permission_classes = [AllowAny]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def post(self, request):
+        full_name = request.data.get("full_name", "").strip()
+        email = request.data.get("email", "").strip()
+        phone = request.data.get("phone", "").strip()
+        role_applied = request.data.get("role_applied", "youth").strip()
+        national_id_number = request.data.get("national_id_number", "").strip()
+        bio_or_motivation = request.data.get("bio_or_motivation", "").strip()
+        id_document = request.FILES.get("id_document")
+        supporting_document = request.FILES.get("supporting_document")
+
+        if not all([full_name, email, phone, bio_or_motivation, id_document]):
+            return Response(
+                {"detail": "Full name, email, phone, motivation, and ID document are required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        valid_roles = {choice[0] for choice in MembershipApplication.ROLE_CHOICES}
+        if role_applied not in valid_roles:
+            return Response(
+                {"detail": "Invalid role selected."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        application = MembershipApplication.objects.create(
+            full_name=full_name,
+            email=email,
+            phone=phone,
+            role_applied=role_applied,
+            national_id_number=national_id_number,
+            bio_or_motivation=bio_or_motivation,
+            id_document=id_document,
+            supporting_document=supporting_document,
+        )
+
+        return Response(
+            {
+                "id": application.id,
+                "status": application.status,
+                "detail": "Application submitted successfully.",
+            },
+            status=status.HTTP_201_CREATED,
+        )
+
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+from mentorship.models import Notification
+
+
+class NotificationListView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        items = Notification.objects.filter(user=request.user)[:20]
+        return Response([
+            {
+                "id": n.id,
+                "title": n.title,
+                "message": n.message,
+                "link": n.link,
+                "is_read": n.is_read,
+                "created_at": n.created_at.isoformat(),
+            }
+            for n in items
+        ])
+
+
+class NotificationReadView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        nid = request.data.get("id")
+        qs = Notification.objects.filter(user=request.user, is_read=False)
+        if nid:
+            qs = qs.filter(pk=nid)
+        qs.update(is_read=True)
+        return Response({"ok": True})
+
+
+class PushTokenView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        token = (request.data.get("token") or "").strip()
+        if token:
+            request.user.expo_push_token = token
+            request.user.save(update_fields=["expo_push_token"])
+        return Response({"ok": True})
+
+from mentorship.models import MentorshipMatch, SessionLog
+
+
+class MyMenteesView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        matches = (
+            MentorshipMatch.objects.filter(mentor__user=request.user, status="active")
+            .select_related("youth__user")
+            .order_by("-start_date")
+        )
+        data = []
+        for m in matches:
+            mentee = m.youth.user
+            sessions = SessionLog.objects.filter(match=m).order_by("-date")[:10]
+            data.append(
+                {
+                    "match_id": m.id,
+                    "mentee_id": mentee.id,
+                    "mentee_name": mentee.get_full_name() or mentee.username,
+                    "mentee_username": mentee.username,
+                    "mentee_email": mentee.email,
+                    "mentee_phone": getattr(mentee, "phone", ""),
+                    "started_at": str(m.start_date),
+                    "sessions": [
+                        {
+                            "id": s.id,
+                            "session_date": str(s.date),
+                            "topic": getattr(s, "topic", ""),
+                            "notes": getattr(s, "notes", ""),
+                        }
+                        for s in sessions
+                    ],
+                }
+            )
+        return Response(data)
+
+
+class SessionLogCreateView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        match_id = request.data.get("match_id")
+        topic = (request.data.get("topic") or "").strip()
+        notes = (request.data.get("notes") or "").strip()
+        session_date = request.data.get("session_date")
+
+        if not match_id or not topic:
+            return Response(
+                {"detail": "match_id and topic are required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        match = MentorshipMatch.objects.filter(
+            id=match_id, mentor__user=request.user, status="active"
+        ).first()
+        if not match:
+            return Response(
+                {"detail": "Active mentorship match not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        kwargs = {"match": match, "topic": topic, "notes": notes}
+        if session_date:
+            kwargs["date"] = session_date
+
+        log = SessionLog.objects.create(**kwargs)
+        return Response(
+            {
+                "id": log.id,
+                "session_date": str(log.date),
+                "topic": log.topic,
+                "notes": log.notes,
+            },
+            status=status.HTTP_201_CREATED,
+        )

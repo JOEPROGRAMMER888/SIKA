@@ -1,8 +1,8 @@
-{% extends "website/base.html" %}
+﻿{% extends "website/base.html" %}
 {% block title %}Log in - SIKA{% endblock %}
 {% block content %}
 <h1>Log in</h1>
-<p>New here? <a href="{% url 'register' %}">Join SIKA</a></p>
+<p>Not a member yet? <a href="{% url 'apply_membership' %}">Apply for membership</a></p>
 <p><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
 <form method="post" class="card">
   {% csrf_token %}
@@ -17,4 +17,5 @@
   <button class="btn" type="submit">Log in</button>
 </form>
 {% endblock %}
+
 
