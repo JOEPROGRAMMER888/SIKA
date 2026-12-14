@@ -8,3 +8,8 @@ db.sqlite3*
 media/
 staticfiles/
 node_modules/
+*.mine
+*.before-fix-*
+*.broken-*
+*.pre-merge-*
+*.pre-unfold
