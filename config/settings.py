@@ -165,7 +165,15 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 
-from decouple import config
+def config(name, default=None, cast=None):
+    value = os.environ.get(name, default)
+    if value is None:
+        raise KeyError(f"Environment variable {name} is not set")
+    if cast is bool and isinstance(value, str):
+        value = value.strip().lower() in ("1", "true", "yes", "on")
+    elif cast is not None:
+        value = cast(value)
+    return value
 
 MPESA_ENV = config("MPESA_ENV", default="sandbox")
 MPESA_SIMULATE = config("MPESA_SIMULATE", default=True, cast=bool)
@@ -175,24 +183,8 @@ MPESA_SHORTCODE = config("MPESA_SHORTCODE", default="174379")
 MPESA_PASSKEY = config("MPESA_PASSKEY", default="")
 MPESA_CALLBACK_BASE = config("MPESA_CALLBACK_BASE", default="")
 MPESA_CALLBACK_SECRET = config("MPESA_CALLBACK_SECRET", default="change-me")
-
-
-
-from decouple import config
-
-MPESA_ENV = config("MPESA_ENV", default="sandbox")
-MPESA_SIMULATE = config("MPESA_SIMULATE", default=True, cast=bool)
-MPESA_CONSUMER_KEY = config("MPESA_CONSUMER_KEY", default="")
-MPESA_CONSUMER_SECRET = config("MPESA_CONSUMER_SECRET", default="")
-MPESA_SHORTCODE = config("MPESA_SHORTCODE", default="174379")
-MPESA_PASSKEY = config("MPESA_PASSKEY", default="")
-MPESA_CALLBACK_BASE = config("MPESA_CALLBACK_BASE", default="")
-MPESA_CALLBACK_SECRET = config("MPESA_CALLBACK_SECRET", default="change-me")
-
-
 
 # ===== Production-ready settings (driven by .env) =====
-import dj_database_url
 from django.core.management.utils import get_random_secret_key
 
 DEBUG = config("DEBUG", default=False, cast=bool)
@@ -202,8 +194,15 @@ if not DEBUG and not SECRET_KEY:
 ALLOWED_HOSTS = [h.strip() for h in config("ALLOWED_HOSTS", default="localhost,127.0.0.1").split(",")]
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in config("CSRF_TRUSTED_ORIGINS", default="").split(",") if o.strip()]
 
-if config("DATABASE_URL", default=""):
-    DATABASES = {"default": dj_database_url.parse(config("DATABASE_URL"), conn_max_age=600)}
+DATABASE_URL = config("DATABASE_URL", default="")
+if DATABASE_URL:
+    from importlib import import_module
+
+    try:
+        dj_database_url = import_module("dj_database_url")
+    except ImportError as exc:
+        raise RuntimeError("Install the 'dj-database-url' package to use DATABASE_URL") from exc
+    DATABASES = {"default": dj_database_url.parse(DATABASE_URL, conn_max_age=600)}
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
