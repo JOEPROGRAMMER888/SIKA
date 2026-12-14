@@ -356,9 +356,10 @@ UNFOLD = {
 
 
 # --- SIKA Production Deployment (Render + Neon + WhiteNoise + Cloudinary) ---
-import dj_database_url
-
 if os.getenv("DATABASE_URL"):
+    from importlib import import_module
+
+    dj_database_url = import_module("dj_database_url")
     DATABASES["default"] = dj_database_url.config(
         default=os.getenv("DATABASE_URL"),
         conn_max_age=600,
